@@ -1,6 +1,6 @@
-name: Daily Abstract Art
+name: Daily Pulse Art
 
-# 每天北京时间 00:10（UTC 16:10）生成新的抽象图形
+# 每天北京时间 00:10（UTC 16:10）生成新的脉冲线图形
 on:
   schedule:
     - cron: "10 16 * * *"
@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/*.svg
+          git add -A
           if git diff --staged --quiet; then
             echo "No changes, nothing to commit."
           else
