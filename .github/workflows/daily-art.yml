@@ -4,7 +4,12 @@ name: Daily Pulse Art
 on:
   schedule:
     - cron: "10 16 * * *"
-  workflow_dispatch: # 支持在 Actions 页面手动触发
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "随机种子（留空则按当天日期；填任意数字可立即换一版）"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -22,7 +27,14 @@ jobs:
           python-version: "3.12"
 
       - name: Generate SVG assets
-        run: python3 scripts/generate_art.py --out assets
+        env:
+          SEED: ${{ inputs.seed }}
+        run: |
+          if [ -n "$SEED" ]; then
+            python3 scripts/generate_art.py --out assets --seed "$SEED"
+          else
+            python3 scripts/generate_art.py --out assets
+          fi
 
       - name: Commit and push if changed
         run: |
@@ -32,6 +44,6 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes, nothing to commit."
           else
-            git commit -m "chore: daily abstract art"
+            git commit -m "chore: daily pulse art"
             git push
           fi
